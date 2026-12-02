@@ -12,4 +12,5 @@ Prática de lógica de programação com Java, etudod e compilador e estrutura d
 |- lib
 |- src
 ||- App.java
+||- Main.java
 README.md
