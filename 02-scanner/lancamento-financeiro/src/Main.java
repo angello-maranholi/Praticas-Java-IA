@@ -28,19 +28,18 @@ public class Main {
                 System.out.println("Deseja utilizar a poupança? [1] Sim | [2] Não");
                 System.out.println("Escolha o número: ");
                 int opcao = leitor.nextInt();
-                // if (opcao == 1) {
-                //if (valor <= (saldoAtual + poupancaAtual)) {
-                //    double valorPoupanca = valor - saldoAtual;
-                //    saldoAtual = 0;
-                //     poupancaAtual -= valorPoupanca;
-                //     System.out.println("Lançamento de saída registrado com sucesso utilizando a poupança!");
-                // } else {
-                //     System.out.println("Saldo insuficiente na poupança também. Lançamento não registrado.");
-                //  }
-                // } else {
-                //      System.out.println("Lançamento não registrado.");
-                // }
-
+                if (opcao == 1) {
+                    if (valor <= (saldoAtual + poupancaAtual)) {
+                        double valorPoupanca = valor - saldoAtual;
+                        saldoAtual = 0;
+                        poupancaAtual -= valorPoupanca;
+                        System.out.println("Lançamento de saída registrado com sucesso utilizando a poupança!");
+                    } else {
+                        System.out.println("Saldo insuficiente na poupança também. Lançamento não registrado.");
+                    }
+                } else {
+                    System.out.println("Lançamento não registrado.");
+                }
             } else {
                 saldoAtual -= valor;
                 System.out.println("Lançamento de saída registrado com sucesso!");
