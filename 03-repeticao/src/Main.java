@@ -7,6 +7,7 @@ public class Main {
         double saldoAtual = 1500.00;
         double poupancaAtual = 800.0;
         boolean sistemaRodando = true;
+        int totalTransacoes = 0;
 
         while (sistemaRodando) {
             System.out.println("\n=== GERENCIADOR FINANCEIRO ===");
@@ -15,15 +16,14 @@ public class Main {
             int opcao = leitor.nextInt();
             leitor.nextLine(); // Limpar o buffer do scanner
 
+            if (opcao >= 5) {
+                System.out.println("Opção inválida. Por favor, escolha uma opção válida.");
+                continue;
+            }
             if (opcao == 0) {
                 sistemaRodando = false;
                 System.out.println("Encerrando o sistema. Até a próxima...");
                 break;
-            }
-            if (opcao == 4) {
-                System.out.println("Saldo Livre: R$ " + saldoAtual);
-                System.out.println("Saldo Poupança: R$ " + poupancaAtual);
-                continue;
             }
             if (opcao >= 1 && opcao <= 3) {
                 System.out.println("Descrição da transação: ");
@@ -50,8 +50,13 @@ public class Main {
                         System.out.println("Aporte em poupança realizado com sucesso no valor de R$ " + valor);
                     }
                 }
-            } else {
-                System.out.println("Opção inválida. Por favor, escolha uma opção válida.");
+                ++totalTransacoes;
+                continue;
+            }
+            if (opcao == 4) {
+                System.out.println("Saldo Livre: R$ " + saldoAtual);
+                System.out.println("Saldo Poupança: R$ " + poupancaAtual);
+                System.out.println("Total de transações realizadas: " + totalTransacoes);
             }
         }
         leitor.close();
